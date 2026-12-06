@@ -6,7 +6,9 @@ Webanwendung zur Verwaltung von Hochschulgeräten (z. B. 3D-Drucker, Laser-Cutte
 * Louis Hentschel
 * Julian Hrubesch
 
+## UI Mockup
 
+![Screenshot des UI-Mockups](mockup_screenshot.png)
 
 ## Projektstruktur & Architektur
 
