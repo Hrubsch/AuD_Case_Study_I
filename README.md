@@ -15,7 +15,7 @@ Webanwendung zur Verwaltung von Hochschulgeräten (z. B. 3D-Drucker, Laser-Cutte
 Das Projekt folgt einer 3-Schichten-Architektur:
 1. **User-Interface (`streamlit`):** Weboberfläche zur Eingabe und Anzeige der Daten (`mockup_ui.py`, `main.py`)
 2. **Business Logic:** Klassen `User` und `Device` zur Datenverarbeitung
-3. **Datenbank (`tinydb`):** Lokale Speicherung der Nutzer- und Gerätedaten
+3. **Datenbankzugriff (`DatabaseConnector`):** Zentraler Zugriff auf die TinyDB-Datenbank für die lokale Speicherung der Nutzer- und Gerätedaten
 
 
 
