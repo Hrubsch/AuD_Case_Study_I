@@ -1,0 +1,1 @@
+{"users": {"1": {"name": "Hrubesch", "email": "hu5496@mci4me.at", "id": "101"}}, "devices": {"1": {"inventory_number": 101, "device_name": "Tisch", "managed_by_user_id": "101", "first_maintenance": "2026-12-18", "maintenance_interval_days": 90, "end_of_life": "2030-12-31", "maintenance_cost": 150.0, "is_active": true}}}
