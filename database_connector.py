@@ -19,4 +19,4 @@ class DatabaseConnector:
         return self._database.table(table_name)
 
 
-database_connector = DatabaseConnector()q
+database_connector = DatabaseConnector()
