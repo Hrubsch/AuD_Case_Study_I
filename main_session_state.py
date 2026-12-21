@@ -12,16 +12,3 @@ if "reservation_service" not in st.session_state:
 if "maintenance_service" not in st.session_state:
     st.session_state.maintenance_service = MaintenanceService()
 
-# Eine Überschrift der ersten Ebene
-st.write("# Gerätemanagement")
-
-# Eine Überschrift der zweiten Ebene
-st.write("## Geräteauswahl")
-
-# Eine Auswahlbox mit hard-coded Optionen, das Ergebnis
-st.session_state.sb_current_device = st.selectbox(
-    label="Gerät auswählen",
-    options=["Gerät_A", "Gerät_B"],
-)
-
-st.write(f"Das ausgewählte Gerät ist {st.session_state.sb_current_device}")
