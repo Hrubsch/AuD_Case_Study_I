@@ -1,27 +1,176 @@
-# Case Study I – Geräte-Verwaltung an einer Hochschule
+# Case Study I – Geräteverwaltung an einer Hochschule
 
-Webanwendung zur Verwaltung von Hochschulgeräten (z. B. 3D-Drucker, Laser-Cutter,...) und verantwortlichen Nutzern durch einen Administrator.
+Webanwendung zur Verwaltung von Hochschulgeräten (z. B. 3D-Drucker, Laser-Cutter und Beamer) sowie deren verantwortlichen Nutzern.
 
-**Teammitglieder:**
-* Louis Hentschel
-* Julian Hrubesch
+Die Anwendung ermöglicht Administratoren, Geräte und Nutzer zu verwalten, Reservierungen durchzuführen und Wartungstermine zu planen.
 
-## UI Mockup
+## Teammitglieder
 
-![Screenshot des UI-Mockups](mockup_screenshot.png)
+- Louis Hentschel
+- Julian Hrubesch
 
-## Projektstruktur & Architektur
+## Funktionen
+### Geräteverwaltung
+- Geräte anlegen, bearbeiten und anzeigen
+- Eindeutige Inventarnummern verwalten
+- Verantwortliche Nutzer zuweisen
+- Wartungsinformationen hinterlegen
+- Geräte aktivieren und verwalten
 
-Das Projekt folgt einer 3-Schichten-Architektur:
-1. **User-Interface (`streamlit`):** Weboberfläche zur Eingabe und Anzeige der Daten (`mockup_ui.py`, `main.py`)
-2. **Business Logic:** Klassen `User` und `Device` zur Datenverarbeitung
-3. **Datenbankzugriff (`DatabaseConnector`):** Zentraler Zugriff auf die TinyDB-Datenbank für die lokale Speicherung der Nutzer- und Gerätedaten
+### Nutzerverwaltung
+- Nutzer anlegen und anzeigen
+- Nutzerinformationen speichern
+- Nutzer löschen
+- Nutzer Geräten zuordnen
+
+### Reservierungsverwaltung
+- Geräte für bestimmte Zeiträume reservieren
+- Verfügbarkeit prüfen
+- Überschneidungen von Reservierungen verhindern
+- Reservierungen löschen
+- FIFO-Warteliste für belegte Geräte
+
+### Wartungsverwaltung
+- Wartungsintervalle pro Gerät festlegen
+- Nächste Wartungstermine berechnen
+- Wartungstermine verschieben
+- Wartungskosten pro Quartal berechnen
+- End of Life eines Geräts berücksichtigen
+
+---
+
+## Projektstruktur und Architektur
+
+Das Projekt folgt einer 3-Schichten-Architektur.
+
+1. **User Interface:** Streamlit-Oberfläche zur Interaktion mit dem Benutzer.
+2. **Business Logic:** Python-Klassen zur Verarbeitung der Anwendungslogik.
+3. **Data Access:** Datenbankzugriff über TinyDB zur lokalen Speicherung.
+
+### Dateistruktur
+
+```text
+AuD_Case_Study_I/
+│
+├── main.py
+├── main_session_state.py
+│
+├── ui_device.py
+├── ui_user.py
+├── ui_reservations.py
+├── ui_maintenance.py
+│
+├── devices.py
+├── users.py
+├── reservations.py
+├── maintenance_service.py
+│
+├── database_connector.py
+├── serializable.py
+├── queries.py
+├── tiny_db.py
+│
+├── database.json
+├── requirements.txt
+├── README.md
+│
+└── mockup_screenshot.png
+```
+
+### Zentrale Dateien
+
+| Datei | Aufgabe |
+|---|---|
+| `main.py` | Einstiegspunkt und Navigation |
+| `ui_device.py` | Geräteoberfläche |
+| `ui_user.py` | Nutzeroberfläche |
+| `ui_reservations.py` | Reservierungsoberfläche |
+| `ui_maintenance.py` | Wartungsoberfläche |
+| `devices.py` | Geräteklasse und Geschäftslogik |
+| `users.py` | Nutzerklasse und Geschäftslogik |
+| `reservations.py` | Reservierungslogik und Warteliste |
+| `maintenance_service.py` | Wartungsplanung und Kostenberechnung |
+| `database_connector.py` | Zentraler Datenbankzugriff |
+| `serializable.py` | Gemeinsame Persistenzlogik |
+
+---
+
+## Voraussetzungen
+
+Für die Installation und Ausführung werden benötigt:
+
+- Python **3.10 oder höher**
+- pip (Python Package Installer)
+- Git (zum Klonen des Repositorys)
+- Internetverbindung für die Installation der Abhängigkeiten
+
+---
+
+## Installation und Setup
+
+### 1. Repository klonen
+
+git clone https://github.com/Hrubsch/AuD_Case_Study_I.git
+cd AuD_Case_Study_I
 
 
+### 2. Virtuelle Umgebung erstellen
 
-## Installation und Setup (Windows PowerShell)
+python -m venv .venv
 
-1. **Repository klonen:**
-   ```powershell
-   git clone [https://github.com/Hrubsch/Algorithmen_und_Datenstrukturen_Projekt_I.git](https://github.com/Hrubsch/Algorithmen_und_Datenstrukturen_Projekt_I.git)
-   cd Algorithmen_und_Datenstrukturen_Projekt_I
+
+### 3. Virtuelle Umgebung aktivieren
+
+.venv\Scripts\Activate.ps1
+
+
+### 4. Abhängigkeiten installieren
+
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+
+
+### 5. Anwendung starten
+
+python -m streamlit run main.py
+
+Falls die Seite nicht im Browser geöffnet wird, kann diese auch über die lokale Adresse angezeigt werden
+```text
+http://localhost:8501
+```
+
+---
+
+## Anwendung beenden
+
+Die Anwendung kann jederzeit über die Tastenkombination `Ctrl + C` im Terminal beendet werden.
+
+
+---
+
+## Datenbank
+
+Für die lokale Speicherung wird TinyDB verwendet.
+
+Die Daten werden in der Datei `database.json` gespeichert.
+
+Die Datenbank wird über die Klasse `DatabaseConnector` zentral verwaltet.
+
+### Eigenschaften
+
+- Lokale Speicherung im JSON-Format
+- Keine separate Datenbankinstallation erforderlich
+- Persistente Speicherung zwischen Programmstarts
+- Getrennte Tabellen für unterschiedliche Datenobjekte
+
+Die Datenbankdatei wird automatisch erstellt, falls sie noch nicht existiert.
+
+**Hinweis:** Bereits vorhandene Daten bleiben auch nach dem Beenden der Anwendung erhalten.
+
+---
+
+## Lizenz und Projektkontext
+
+Dieses Projekt wurde im Rahmen der Lehrveranstaltung Algorithmen und Datenstrukturen (AuD) erstellt.
+
+Es handelt sich um eine Studienarbeit zur Entwicklung einer webbasierten Geräteverwaltung mit Python.
