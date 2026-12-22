@@ -5,7 +5,7 @@ from devices import Device
 
 
 class MaintenanceService:
-    """Calculates maintenance schedules and quarterly costs in O(1) per device."""
+    """Berechnet Wartungstermine und Quartalskosten pro Gerät."""
 
     @staticmethod
     def next_maintenance_from(
@@ -80,7 +80,7 @@ class MaintenanceService:
         )
 
     def reschedule_maintenance(self, device_id: int, new_date: date) -> Device:
-        """Store a manually rescheduled date as the new reference point."""
+        """Setzt ein verschobenes Datum als neuen Startpunkt für die Wartung."""
         device = Device.find_by_attribute("inventory_number", int(device_id))
         if device is None:
             raise ValueError(f"Device '{device_id}' does not exist.")
