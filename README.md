@@ -20,7 +20,6 @@ Die Anwendung ermöglicht Administratoren, Geräte und Nutzer zu verwalten, Rese
 ### Nutzerverwaltung
 - Nutzer anlegen und anzeigen
 - Nutzerinformationen speichern
-- Nutzer löschen
 - Nutzer Geräten zuordnen
 
 ### Reservierungsverwaltung
@@ -28,7 +27,7 @@ Die Anwendung ermöglicht Administratoren, Geräte und Nutzer zu verwalten, Rese
 - Verfügbarkeit prüfen
 - Überschneidungen von Reservierungen verhindern
 - Reservierungen löschen
-- FIFO-Warteliste für belegte Geräte
+- FIFO-Warteliste für belegte Geräte (im Arbeitsspeicher während der Laufzeit)
 
 ### Wartungsverwaltung
 - Wartungsintervalle pro Gerät festlegen
@@ -49,12 +48,12 @@ Das Projekt folgt einer 3-Schichten-Architektur.
 
 ### Dateistruktur
 
-```text
 AuD_Case_Study_I/
 │
 ├── main.py
 ├── main_session_state.py
 │
+├── ui_dashboard.py
 ├── ui_device.py
 ├── ui_user.py
 ├── ui_reservations.py
@@ -68,20 +67,20 @@ AuD_Case_Study_I/
 ├── database_connector.py
 ├── serializable.py
 ├── queries.py
-├── tiny_db.py
 │
 ├── database.json
 ├── requirements.txt
 ├── README.md
 │
 └── mockup_screenshot.png
-```
 
 ### Zentrale Dateien
 
 | Datei | Aufgabe |
 |---|---|
 | `main.py` | Einstiegspunkt und Navigation |
+| `main_session_state.py` | Initialisierung des Session States und Services |
+| `ui_dashboard.py` | Dashboard-Übersicht |
 | `ui_device.py` | Geräteoberfläche |
 | `ui_user.py` | Nutzeroberfläche |
 | `ui_reservations.py` | Reservierungsoberfläche |
@@ -113,38 +112,35 @@ Für die Installation und Ausführung werden benötigt:
 git clone https://github.com/Hrubsch/AuD_Case_Study_I.git
 cd AuD_Case_Study_I
 
-
 ### 2. Virtuelle Umgebung erstellen
 
 python -m venv .venv
 
-
 ### 3. Virtuelle Umgebung aktivieren
 
+Windows (PowerShell):
 .venv\Scripts\Activate.ps1
 
+macOS / Linux:
+source .venv/bin/activate
 
 ### 4. Abhängigkeiten installieren
 
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 
-
 ### 5. Anwendung starten
 
 python -m streamlit run main.py
 
-Falls die Seite nicht im Browser geöffnet wird, kann diese auch über die lokale Adresse angezeigt werden
-```text
+Falls die Seite nicht im Browser geöffnet wird, kann diese auch über die lokale Adresse angezeigt werden:
 http://localhost:8501
-```
 
 ---
 
 ## Anwendung beenden
 
 Die Anwendung kann jederzeit über die Tastenkombination `Ctrl + C` im Terminal beendet werden.
-
 
 ---
 
