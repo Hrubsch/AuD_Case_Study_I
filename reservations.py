@@ -57,10 +57,10 @@ class ReservationRequest:
 
 
 class ReservationService:
-    """Fachlogik für Reservierungen (ohne Streamlit/TinyDB-Details im UI)."""
+    """Fachlogik für Reservierungen (ohne Streamlit- oder TinyDB-Details im UI)."""
 
     def __init__(self) -> None:
-        # FIFO-Warteschlange pro Geraet (device_id -> deque)
+        # FIFO-Warteschlange pro Gerät (device_id -> deque)
         self._waitlists: dict[int, deque[ReservationRequest]] = {}
 
     @staticmethod
@@ -132,8 +132,10 @@ class ReservationService:
         return list(self._waitlists.get(int(device_id), deque()))
 
     def delete_reservation(self, reservation_id: str) -> bool:
-        reservation = Reservation.find_by_attribute("id", reservation_id)
-        if reservation is None:
+        found = Reservation.find_by_attribute("id", reservation_id)
+        if found is None:
             return False
-        reservation.delete()
-        return True
+        reservations = found if isinstance(found, list) else [found]
+        for reservation in reservations:
+            reservation.delete()
+        return bool(reservations)
