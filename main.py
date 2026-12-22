@@ -1,23 +1,19 @@
-from datetime import date
-
 import streamlit as st
 
-from devices import Device
-from maintenance_service import MaintenanceService
-from reservations import ReservationService
+from main_session_state import init_session_state
 from ui_dashboard import render_dashboard_page
 from ui_device import render_device_page
 from ui_maintenance import render_maintenance_page
-from ui_user import render_user_page
 from ui_reservations import render_reservation_page
+from ui_user import render_user_page
 
-# Seiteneinstellungen (muss vor main_session_state stehen)
+# Seiteneinstellungen müssen vor der Session-State-Initialisierung laufen.
+st.set_page_config(
+    page_title="Gerätemanagement",
+    layout="wide",
+)
 
-
-import main_session_state  # noqa: E402
-
-reservation_service: ReservationService = st.session_state["reservation_service"]
-maintenance_service: MaintenanceService = st.session_state["maintenance_service"]
+init_session_state()
 
 # Navigation
 st.sidebar.title("Gerätemanagement")
