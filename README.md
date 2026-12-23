@@ -1,4 +1,4 @@
-# Case Study I – Geräteverwaltung an einer Hochschule
+# Case Study II – Geräteverwaltung an einer Hochschule
 
 Webanwendung zur Verwaltung von Hochschulgeräten (z. B. 3D-Drucker, Laser-Cutter und Beamer) sowie deren verantwortlichen Nutzern.
 
